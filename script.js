@@ -2,8 +2,28 @@
 const myLibrary = [];
 
 
-// Book object constructor
+// Book object constructor using classes
+class Book {
 
+    constructor(title, author, pages, read) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+        this.id = crypto.randomUUID();
+    }
+
+    info() {
+        return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "read" : "not read yet"}.`;
+    }
+
+    toggleRead() {
+        this.read = !this.read;
+    }
+
+}
+
+/*
 function Book(title, author, pages, read) {
     this.title = title;
     this.author = author;
@@ -19,6 +39,7 @@ Book.prototype.info = function() {
 Book.prototype.toggleRead = function() {
     this.read = !this.read;
 }
+*/
 
 
 // Create book and store in library
